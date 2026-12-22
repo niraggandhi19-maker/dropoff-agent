@@ -60,7 +60,7 @@ scripts/                  deterministic helpers, no LLM calls
   steplog.py              append-only shopping log + code-calculated metrics
   sheets.py               Google Sheets + Drive (or local .xlsx)
   slack.py                one summary line per team (new findings only)
-  outbox.py               team messages wait here until you approve them
+  outbox.py               outbox for team messages (holds them if approval is on)
   feedback.py             turns team feedback into lessons
   crossplatform.py        price gap for your SKU across platforms
   run_pipeline.py         unattended run, one stage at a time

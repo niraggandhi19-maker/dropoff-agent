@@ -39,7 +39,7 @@ teams:                                       # only the teams the company actual
 delivery:
   mode: claude_connectors     # claude_connectors (your Slack + Google Drive in Claude) | keys (webhooks + Google sign-in, see README)
   audience: owner_only        # owner_only (test: everything comes to you) | teams (each team gets its own channel + sheet)
-  approval: required          # required (suggest mode: you approve each team message with /approve) | off
+  approval: auto              # auto (messages go out with the run) | required (you approve each one with /approve)
   owner_slack_user_id: U0XXXXXXX
   connector_tools: [mcp__claude_ai_Slack, mcp__claude_ai_Google_Drive]   # tool-name prefixes on your machine (for scheduled runs)
 

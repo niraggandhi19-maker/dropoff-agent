@@ -1,8 +1,7 @@
-"""Owner approval for team messages ("suggest mode").
+"""Outbox for team messages.
 
-With `delivery.approval: required` (the default), a run never messages a team directly. It drafts the
-Slack lines here, the owner reviews them, and only approved lines go out (and only then is that team's
-sheet shared with the team).
+By default messages are auto-approved and go out with the run. With `delivery.approval: required`,
+the run only drafts them, and they wait here until the owner approves (team sheets are shared then too).
 
   python3 scripts/outbox.py draft   --run R            # put this run's lines in the outbox (pending)
   python3 scripts/outbox.py list    [--run R] [--status pending|approved|held|sent]
@@ -29,7 +28,8 @@ OWNER = "__owner__"
 
 
 def approval_required() -> bool:
-    return (load_setup().get("delivery") or {}).get("approval", "required") != "off"
+    """Auto-approve unless the owner asks to check messages first (`delivery.approval: required`)."""
+    return (load_setup().get("delivery") or {}).get("approval", "auto") == "required"
 
 
 def draft(run: str) -> list[dict]:

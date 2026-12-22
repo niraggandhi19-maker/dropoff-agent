@@ -63,15 +63,14 @@ flowchart LR
     B --> C[🥊 3 closest rivals]
     C --> D[📱 Shops all 4<br/>on a phone]
     D --> E[🔍 Diagnoses<br/>drop-offs]
-    E --> F[👤 You approve]
-    F --> G[📣 Teams get fixes]
+    E --> G[📣 Teams get fixes]
     G --> H[💾 Remembers + learns]
     H --> D
 ```
 
 - **AI does the judgement:** who the shopper is, what went wrong, how to fix it.
 - **Code does the maths:** price per unit, clicks, load time, impact level, personal-data removal.
-- **You stay in control:** no team message goes out until you approve it.
+- **Automatic by default:** team messages go out with the run. Set `approval: required` to check them first.
 - **It learns:** mark a finding "Not a problem" and it isn't flagged again. Mark it "Fixed" and it gets re-checked.
 
 ## 🚀 Quick start
@@ -107,7 +106,7 @@ To connect them, see the [setup guide](docs/SETUP.md).
 |---|---|
 | `/setup` | Asks once: product, platforms, schedule, teams |
 | `/run` | One full check |
-| `/approve` | Approve or hold each team message |
+| `/approve` | Only if you turn approval on: approve or hold each message |
 | `/feedback` | Teach it: Fixed / Not a problem / Won't fix |
 
 ## 🛡️ Guardrails
@@ -121,7 +120,7 @@ browses at human speed · leaves CAPTCHAs to a person · each team sees only its
 - Tested on **one product** on a brand site and Flipkart. Amazon, Nykaa and Blinkit have notes but are untested.
 - A run on 2 platforms takes **about 40 minutes** and cost **about $12.70 at API prices** in our test
   (a Claude subscription uses plan limits instead).
-- Approval and feedback learning are covered by automated tests but haven't had a full live run yet.
+- Automatic sending, optional approval and feedback learning are covered by automated tests but haven't had a full live run yet.
 - Automated browsing may be restricted by a website's terms. Check them, and only check sites you're allowed to.
 
 ## 🗺️ Ideas for contributors

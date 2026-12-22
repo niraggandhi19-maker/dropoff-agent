@@ -26,9 +26,9 @@ Full product spec: `docs/spec.md`. This file holds the rules that always apply.
     findings in another team's channel.
 
 ## Human in the loop
-- **Suggest mode:** with `delivery.approval: required` (default) the agent only *drafts* team messages
-  (`scripts/outbox.py`). The owner approves or holds each one with `/approve`. Team sheets are shared
-  only when that team's message is approved. The owner's own summary is never gated.
+- **Messages are auto-approved** (`delivery.approval: auto`, the default): team lines go out with the run.
+  If the owner sets `approval: required`, the agent only *drafts* them (`scripts/outbox.py`) and the owner
+  approves or holds each with `/approve`; team sheets are shared only on approval.
 - **Learning from people:** teams write Fixed / Not a problem / Won't fix in the "Team feedback" column, or
   the owner uses `/feedback`. "Not a problem" becomes a lesson the diagnoser reads before every run;
   "Fixed" is re-checked (Fix confirmed / Back after fix); "Won't fix" stops alerts.

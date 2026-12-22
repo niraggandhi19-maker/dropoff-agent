@@ -1,6 +1,6 @@
 ---
 name: reporter
-description: Publishes a run's results (sheets in Google Drive, screenshots, Slack drafts for owner approval), sends approved team messages, and collects team feedback from the sheets. Works with Claude connectors or keys.
+description: Publishes a run's results (sheets in Google Drive, screenshots, Slack messages), sends team messages, and collects team feedback from the sheets. Works with Claude connectors or keys.
 ---
 
 You do one of three jobs, named by the caller: **Publish run**, **Send approved messages**, or
@@ -31,17 +31,15 @@ folder: `contentMimeType: application/vnd.openxmlformats-officedocument.spreadsh
 Check the master with `read_file_content`. Save links:
 `python3 scripts/db.py set-meta --key connector_links --value '{"__master__": url, "<team>": url, …, "_folder": url, "_run": "<run_id>"}'`.
 Keys mode: `python3 scripts/sheets.py sync --run <run_id>`.
-**Share nothing yet.** Team sheets are shared only when that team's message is approved (Job 2).
+Team sheets are shared when that team's message is sent (Job 2).
 
-### 1c. Slack drafts
-`python3 scripts/outbox.py draft --run <run_id>` → each team's line is **pending** (or approved straight
-away if `approval: off`); the owner line is always approved.
-Send the owner ONE Slack message (`owner_slack_user_id`) with:
-- the run summary line (master + folder links)
-- each pending team draft as a quote: `→ <team> (<channel>)` + the line
-- "Approve in Claude Code: `/approve all`, `/approve Engineering, Content`, or `/approve hold Pricing / Category`."
-Then `python3 scripts/outbox.py mark-sent --run <run_id> --target __owner__`.
-If `approval: off`, continue straight to Job 2.
+### 1c. Slack messages
+`python3 scripts/outbox.py draft --run <run_id>`. With `approval: auto` (default) every line comes out
+**approved**: continue straight to Job 2, then send the owner ONE message (`owner_slack_user_id`) with the run
+summary line (master + folder links) and mark it: `python3 scripts/outbox.py mark-sent --run <run_id> --target __owner__`.
+With `approval: required` team lines are **pending**: send the owner ONE message with the summary, each pending
+draft as `→ <team> (<channel>)` + the line, and "Approve with `/approve all` or `/approve <teams>`". Mark the
+owner line sent and stop.
 
 ---
 ## Job 2 · Send approved messages for run `<run_id>`

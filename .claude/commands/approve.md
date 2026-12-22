@@ -1,5 +1,5 @@
 ---
-description: Review and approve (or hold) the team messages a run drafted. Nothing reaches a team without this.
+description: Only needed if delivery.approval is "required". Approve or hold the team messages a run drafted.
 argument-hint: "[all | team names | hold team names] [run_id]"
 ---
 

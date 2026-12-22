@@ -56,14 +56,11 @@ Sony WH-1000XM4, 21 December 2026
 
 ---
 
-## 5. You stay in control
+## 5. It runs on its own, and learns
 
 ```mermaid
 flowchart LR
-    A[Agent drafts] --> B{You approve?}
-    B -->|Yes| C[Team gets it]
-    B -->|No| D[Held]
-    C --> E[Team replies] --> F[Agent learns]
+    A[Finds a problem] --> B[Team gets the Slack message] --> C[Team replies] --> D[Agent learns]
 ```
 
-**It never logs in. It never pays.**
+**No approval needed. It never logs in. It never pays.**

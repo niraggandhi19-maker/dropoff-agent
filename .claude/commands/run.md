@@ -50,9 +50,9 @@ SKU showed on each platform's product page and records a Pricing finding if the 
 
 ## 3. Close and report
 1. `python3 scripts/db.py close-run --run <run_id> --shopped <comma list>`
-2. **reporter** subagent with run_id: uploads screenshots, syncs every sheet, and **drafts** the team Slack
-   lines. With `delivery.approval: required` nothing reaches a team yet: the owner gets the drafts and
-   approves them with `/approve`.
+2. **reporter** subagent with run_id: uploads screenshots, syncs every sheet, and **sends** the team Slack
+   lines. Messages are auto-approved and sent with the run. Only if `delivery.approval: required` do they
+   wait for `/approve`.
 
 ## 4. Summary
 Manual: tell the owner in 5–8 lines: new findings by team (critical first), repeats with their counters,

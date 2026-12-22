@@ -192,7 +192,7 @@ def main() -> None:
         slack = q(["scripts/outbox.py", "send", "--run", run_id] + (["--dry-run"] if a.dry_run_slack else []))
         pending = [d["target"] for d in drafts if d["status"] == "pending"]
         if pending:
-            log(f"Waiting for owner approval (/approve): {', '.join(pending)}")
+            log(f"Held for approval (/approve): {', '.join(pending)}")
 
     # Summary (goes to runs/scheduled.log when run by cron)
     con = db.connect()

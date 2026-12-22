@@ -54,7 +54,7 @@ flowchart LR
 | 🥊 **Rivals** | Picks the 3 closest competitors at SKU level (price per unit, positioning, features, presence). On a brand's own site → rival brands' own stores | `rival-finder` agent |
 | 📱 **Shop** | The persona shops our SKU and each rival on an iPhone-sized browser, step by step, **stopping at login/OTP or payment** | `shopper` agent |
 | 🔍 **Diagnose** | Turns what it saw into findings: reason → team → fix → rival example → impact factors | `diagnoser` agent |
-| 📣 **Report** | Google Sheets per team, screenshots in Drive, Slack drafts for the owner to approve | `reporter` agent |
+| 📣 **Report** | Google Sheets per team, screenshots in Drive, Slack message to each team | `reporter` agent |
 
 ---
 
@@ -78,7 +78,7 @@ flowchart TB
     subgraph OUT["📤 Delivery"]
       GS["📊 Google Sheets (one per team)"]
       GD["🖼️ Drive screenshot folders"]
-      SL["💬 Slack (after approval)"]
+      SL["💬 Slack"]
     end
     CMD --> AG --> PW
     AG --> PY --> DB
@@ -97,7 +97,7 @@ flowchart TB
 | **Instructions** | `CLAUDE.md` rules + one instruction file per helper |
 | **Tools** | Playwright mobile browser · Google Drive/Sheets · Slack · Python scripts |
 | **Memory** | SQLite: findings, repeat counters, personas, rivals, review cursor, lessons |
-| **Guardrails** | Never logs in or pays · PII removed · human pace · owner approves team messages |
+| **Guardrails** | Never logs in or pays · PII removed · human pace · optional owner approval |
 
 ---
 
@@ -158,7 +158,9 @@ No ₹ revenue-loss guesses — ever.
 
 ---
 
-## 6. Human in the loop
+## 6. Human in the loop (optional)
+
+Messages are sent automatically by default. With `approval: required`, they wait for the owner:
 
 ```mermaid
 sequenceDiagram
@@ -258,7 +260,7 @@ claude        # open Claude Code in this folder, accept "trust", then:
 ```text
 /setup     → product link, platforms, teams (asked once)
 /run       → one full check (browser opens; CAPTCHA → you)
-/approve   → send approved team messages
+/approve   → only if approval is turned on
 /feedback  → teach it: Fixed / Not a problem / Won't fix
 ```
 

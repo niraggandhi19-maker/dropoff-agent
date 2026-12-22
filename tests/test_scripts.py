@@ -344,6 +344,8 @@ def test_feedback_collected_from_sheet(isolated, capsys):
 
 def test_outbox_needs_owner_approval(isolated, capsys):
     import outbox
+    with open(isolated / "setup.yaml", "a") as f:
+        f.write("delivery: {approval: required}\n")
     _record(isolated, "run1", [_finding(), _finding(signature="checkout-500", reason="tech_backend",
                                                     stage="checkout", problem="Checkout fails")], capsys)
     drafts = {d["target"]: d["status"] for d in outbox.draft("run1")}
@@ -355,3 +357,9 @@ def test_outbox_needs_owner_approval(isolated, capsys):
     assert outbox.decide("run1", ["Payments"], "approved") == [{"target": "Payments", "error": "no draft"}]
     sent = outbox.send_keys("run1", dry_run=True)
     assert {s["target"] for s in sent} == {"Engineering", "__owner__"}  # held team never goes out
+
+
+def test_messages_are_auto_approved_by_default(isolated, capsys):
+    import outbox
+    _record(isolated, "run1", [_finding()], capsys)
+    assert {d["status"] for d in outbox.draft("run1")} == {"approved"}
