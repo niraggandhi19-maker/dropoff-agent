@@ -21,23 +21,25 @@ flowchart LR
 
 ## 2. The whole flow
 
+**Setup, only once**
+
 ```mermaid
-flowchart TD
-    L([You paste one product link]) --> F
-    subgraph S[Setup: only once]
-      F[fingerprint<br/>reads the product page] --> P[persona-builder<br/>reads reviews and builds a shopper]
-      P --> R[rival-finder<br/>picks 3 rivals]
-    end
-    R --> RR
-    subgraph E[Every run: by hand or on a schedule]
-      RR[review-reader<br/>reads new reviews] --> SH[shopper<br/>shops you and 3 rivals on a phone]
-      SH --> D[diagnoser<br/>what went wrong, who fixes it, how]
-      D --> C[Code<br/>impact score and price check]
-      C --> RP[reporter<br/>sheets, screenshots, Slack]
-    end
-    RP --> T([Each team gets its message])
-    T --> FB([Team replies in the sheet])
-    FB -.learns.-> RR
+flowchart LR
+    L([Product link]) --> F[fingerprint<br/>reads the page] --> P[persona-builder<br/>reads reviews,<br/>builds a shopper] --> R[rival-finder<br/>picks 3 rivals]
+```
+
+**Every run, by hand or on a schedule**
+
+```mermaid
+flowchart LR
+    RR[review-reader<br/>new reviews] --> SH[shopper<br/>shops 4 products] --> D[diagnoser<br/>problem, owner, fix] --> C[Code<br/>impact and price] --> RP[reporter<br/>Slack and Sheets]
+```
+
+**Then**
+
+```mermaid
+flowchart LR
+    T([Team gets the message]) --> FB([Team replies in the sheet]) --> M[(Agent remembers<br/>and learns)]
 ```
 
 **It never logs in. It never pays.**
