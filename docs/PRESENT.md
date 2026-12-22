@@ -110,6 +110,6 @@ flowchart LR
 | **Memory** | SQLite database: findings, repeats, shoppers, rivals, lessons |
 | **Run files** | Screenshots and an action log, saved per run on the computer |
 | **Reports** | Google Sheets per team, screenshots in Google Drive, or Excel files |
-| **Alerts** | Slack |
+| **Alerts** | Slack or Gmail |
 | **Privacy** | Personal details removed from reviews before saving |
 | **Tests** | 21 automated tests |

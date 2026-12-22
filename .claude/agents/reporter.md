@@ -10,6 +10,12 @@ Connector tool names vary by surface (e.g. `create_file`, `read_file_content`, `
 `slack_send_message`); load them first if they're deferred.
 
 ---
+## Alerts: Slack or Gmail (`delivery.alerts`, default `slack`)
+With `alerts: gmail` (connector mode only), send every message in the jobs below by Gmail (`send_message`)
+instead of Slack: same text, subject `Drop-off Agent: <team>`. `owner_only` → one email to the owner's `email`;
+`teams` → one email per team to that team's `emails`, only that team's line and sheet link.
+
+---
 ## Job 1 · Publish run `<run_id>`
 
 ### 1a. Screenshots → Drive (before the sheets, so the sheets can link to them)

@@ -132,7 +132,7 @@ def main() -> None:
     # Learn from people first: read the "Team feedback" column of the last run's sheets.
     delivery = setup.get("delivery") or {}
     connectors = delivery.get("mode") == "claude_connectors" and not a.dry_run_slack
-    tools = delivery.get("connector_tools") or ["mcp__claude_ai_Slack", "mcp__claude_ai_Google_Drive"]
+    tools = delivery.get("connector_tools") or [("mcp__claude_ai_Gmail" if delivery.get("alerts") == "gmail" else "mcp__claude_ai_Slack"), "mcp__claude_ai_Google_Drive"]
     if connectors and db.get_meta(db.connect(), "connector_links"):
         Runner(a.mcp_config, RUNS_DIR / "setup" / "logs").agent(
             "reporter", "Job: Collect feedback", "collect-feedback", extra_tools=[*tools, "Bash(sha256sum *)"])
