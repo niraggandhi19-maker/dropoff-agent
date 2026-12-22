@@ -113,3 +113,15 @@ flowchart LR
 | **Alerts** | Slack or Gmail |
 | **Privacy** | Personal details removed from reviews before saving |
 | **Tests** | 21 automated tests |
+
+---
+
+## 7. How it makes money
+
+The code is open source. **The paid part is running it as a service:** D2C brands pay a monthly fee per product, we run the checks, and their teams get the findings on Slack or Gmail.
+
+| Option | What they buy | When |
+|---|---|---|
+| **One-time audit** | A drop-off report for a product | First, to prove value |
+| **Monthly subscription** | Weekly checks per product, with alerts | Main income |
+| **Agency licence** | Agencies run it for many brands | Later |
