@@ -1,0 +1,64 @@
+# The 10 drop-off reasons and the team that owns each one.
+# Team names must match the team names used in setup.yaml.
+# If the company doesn't have a team, its findings go to the master sheet as "Unassigned".
+reasons:
+  pricing:
+    label: Pricing
+    team: Pricing / Category
+    examples: Higher price per unit than rivals, unclear pricing, pack-size confusion
+    evidence: Price per unit vs. rivals
+  deals_offers:
+    label: Deals & offers
+    team: Growth / Marketing
+    examples: Coupon fails, offer vanishes at checkout, "first order only" traps, weaker offers than rivals
+    evidence: Product-page offer vs. checkout screenshots
+  hidden_costs:
+    label: Hidden costs
+    team: Growth / Marketing
+    examples: Delivery, handling, platform or COD fee that appears late
+    evidence: Product-page price vs. checkout total
+  ui_ux:
+    label: UI / UX
+    team: Product / Design
+    examples: Button hidden under a chat widget or banner, too many steps, confusing variant picker, pop-ups
+    evidence: Screenshot + click count
+  tech_backend:
+    label: Tech / backend
+    team: Engineering
+    examples: Console errors, failed add-to-cart, slow or broken pages, failed network requests
+    evidence: Page errors, failed requests, load time
+  login_wall:
+    label: Login wall
+    team: Product / Design
+    examples: OTP or sign-up forced before checkout or before seeing the price/delivery date
+    evidence: Screenshot of the step
+  payment:
+    label: Payment
+    team: Payments
+    examples: Preferred method missing (COD, UPI), COD fee, payment options hidden until late
+    evidence: Payment options shown
+  delivery:
+    label: Delivery
+    team: Operations / Logistics
+    examples: Long delivery time, pin code not served, no COD for that pin code, slower than rivals
+    evidence: Delivery promise vs. rivals
+  trust:
+    label: Trust
+    team: Brand / CX
+    examples: Few reviews, unclear return policy, doubtful claims, fake-product fears, quality/packaging/refund complaints in reviews
+    evidence: Screenshot + review mentions
+  product_info:
+    label: Product info
+    team: Content
+    examples: Missing ingredients, size, usage, expiry or how-to info
+    evidence: Missing fields vs. rival pages
+
+default_teams:
+  - Pricing / Category
+  - Growth / Marketing
+  - Product / Design
+  - Engineering
+  - Payments
+  - Operations / Logistics
+  - Brand / CX
+  - Content

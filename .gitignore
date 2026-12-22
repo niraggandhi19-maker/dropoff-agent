@@ -1,0 +1,6 @@
+data/*.db
+runs/*
+!runs/.gitkeep
+config/setup.yaml
+__pycache__/
+.pytest_cache/

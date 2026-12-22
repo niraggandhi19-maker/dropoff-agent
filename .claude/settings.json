@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__playwright",
+      "Bash(python3 scripts/*)",
+      "Bash(mkdir -p runs/*)",
+      "Bash(sha256sum runs/*)",
+      "Read(./**)",
+      "Write(./runs/**)",
+      "Edit(./runs/**)"
+    ],
+    "deny": [
+      "Read(~/.config/dropoff-agent/**)",
+      "Bash(cat ~/.config/dropoff-agent/*)",
+      "mcp__playwright__browser_file_upload"
+    ]
+  }
+}

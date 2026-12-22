@@ -1,0 +1,52 @@
+# Platform notes the subagents read before browsing.
+# These are starting hints, not guarantees: sites change. If a hint is wrong, the agent
+# follows what it actually sees and notes the difference in the run log.
+platforms:
+  brand_site:
+    label: Brand website
+    prefix: WEB
+    home: null            # taken from the product URL at setup
+    search: null          # use the site's own search box
+    rivals: Rival brands' own official Indian online stores (a brand site only sells its own brand)
+    reviews: Product page review section (and any "load more"). Many D2C sites use Judge.me / Yotpo / Okendo widgets.
+    login_wall_expected: Often at checkout (phone + OTP via Shopify/GoKwik-style checkout)
+    pin_code: Usually asked at checkout or in a "check delivery" box on the product page
+  amazon:
+    label: Amazon.in
+    prefix: AMZ
+    home: https://www.amazon.in
+    search: https://www.amazon.in/s?k={query}
+    reviews: >-
+      Only the top reviews on the product page are visible without login; the full review list
+      needs sign-in. The agent reads only what is visible without login and says so in the persona
+      ("built from N visible reviews").
+    login_wall_expected: Sign-in is required to proceed to checkout
+    pin_code: '"Deliver to" / "Select delivery location" lets you enter a pin code without login'
+  flipkart:
+    label: Flipkart
+    prefix: FLK
+    home: https://www.flipkart.com
+    search: https://www.flipkart.com/search?q={query}
+    reviews: '"All reviews" page linked from the product page; sort by "Most recent".'
+    login_wall_expected: Mobile number + OTP before or at checkout
+    pin_code: '"Enter delivery pincode" box on the product page'
+  nykaa:
+    label: Nykaa
+    prefix: NYK
+    home: https://www.nykaa.com
+    search: https://www.nykaa.com/search/result/?q={query}
+    reviews: Ratings & reviews section on the product page; "Read all reviews", sort by newest.
+    login_wall_expected: Login/OTP at checkout (guest checkout may be offered)
+    pin_code: '"Delivery options" / pincode check on the product page'
+  blinkit:
+    label: Blinkit
+    prefix: BLK
+    home: https://blinkit.com
+    search: https://blinkit.com/s/?q={query}
+    reviews: Blinkit shows few or no written reviews. Persona is built from ratings and other visible signals; say so.
+    login_wall_expected: Location first, then phone + OTP at checkout
+    pin_code: Location/address picker is asked on first visit (search a locality matching the pin code)
+  cross_platform:
+    label: All platforms
+    prefix: ALL
+    note: Not a shop. Holds findings that compare our SKU across platforms (e.g. price gaps), made by scripts/crossplatform.py.
