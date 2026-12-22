@@ -26,6 +26,8 @@ flowchart LR
     A[1. One product link] --> B[2. Becomes a shopper] --> C[3. Shops you and 3 rivals] --> D[4. Finds the problem] --> E[5. Tells the right team]
 ```
 
+**Anyone can run it: trigger it by hand, or put it on a schedule.**
+
 ---
 
 ## 3. How it is built
