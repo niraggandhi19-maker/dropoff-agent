@@ -97,3 +97,20 @@ flowchart LR
 ```
 
 **No approval needed. It never logs in. It never pays.**
+
+---
+
+## 6. How you can use it
+
+You need **Claude Code**, **Node** and **Python**.
+
+| Step | What you do |
+|---|---|
+| 1. Download | `git clone https://github.com/niraggandhi19-maker/dropoff-agent` |
+| 2. Install | `pip install -r requirements.txt` and `npx playwright install chromium` |
+| 3. Open | Run `claude` inside the folder and accept the prompts |
+| 4. Set up once | Type `/setup`: your product link, platforms, teams and schedule |
+| 5. Run | Type `/run`, or let the schedule do it |
+| 6. Reply | In the sheet: Fixed, Not a problem, or Won't fix |
+
+**No Slack or Google? You still get Excel files.**
