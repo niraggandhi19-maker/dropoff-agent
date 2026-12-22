@@ -42,17 +42,30 @@ flowchart LR
 
 ---
 
-## 4. What it found
+## 4. What it found on Sony
 
-Sony WH-1000XM4, 21 December 2026
+Sony WH-1000XM4, on sony.co.in and Flipkart, 21 December 2026. **10 problems.**
 
-| Problem | Fix owner |
+| Problem | Impact | Fix owner |
+|---|---|---|
+| **"Buy Online" led to a store that could not sell** | Critical | Engineering |
+| "Where to buy" page loaded without its design (seen once) | High | Product / Design |
+| **30% more expensive on Sony's site than on Flipkart** | Medium | Pricing |
+| Full price on Sony's site while all 3 rivals showed a sale | Medium | Pricing |
+| **Missing from Flipkart search for "noise cancelling headphones"** | Medium | Content |
+| Bank offers on fewer cards than a rival | Medium | Growth / Marketing |
+| No Cost EMI for 9 months; a rival offered 12 | Medium | Growth / Marketing |
+| Two blue colour options that look the same | Medium | Product / Design |
+| No delivery time or return policy near "Buy" | Low | Content |
+| Pin code check failed on Flipkart, for rivals too | Low | Product / Design |
+
+---
+
+## Proof: Sony and a rival, side by side
+
+| Sony: cannot buy | Sennheiser: sale price, EMI, Add to cart |
 |---|---|
-| **Buy button led to a store that could not sell** | Engineering |
-| **30% more expensive on Sony's site than on Flipkart** | Pricing |
-| **Missing from Flipkart search for "noise cancelling headphones"** | Content |
-
-**10 problems in total.**
+| ![Sony store under maintenance](img/evidence-sony-maintenance.jpg) | ![Sennheiser product page](img/evidence-rival-sennheiser.jpg) |
 
 ---
 
