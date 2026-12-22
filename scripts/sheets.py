@@ -138,6 +138,16 @@ def sync_local(run: str) -> dict:
                     c.comment = Comment(FEEDBACK_HINT, "Drop-off Agent")
                     c.fill = PatternFill("solid", fgColor="FFF2CC")
             sheet.freeze_panes = "A2"
+        from openpyxl.utils import get_column_letter
+        from openpyxl.worksheet.datavalidation import DataValidation
+        for sheet, cols in ((ws, FINDINGS_COLS), (rp, REPEATS_COLS)):
+            # Dropdown for the team's reply. Typing "Not a problem: why" is still allowed.
+            dv = DataValidation(type="list", formula1='"Fixed,Not a problem,Won\'t fix"', allow_blank=True,
+                                showErrorMessage=False)
+            letter = get_column_letter(cols.index("Team feedback") + 1)
+            dv.add(f"{letter}2:{letter}{max(sheet.max_row, 2)}")
+            sheet.add_data_validation(dv)
+            sheet.column_dimensions[letter].width = 22
         name = "MASTER" if t == MASTER else t.replace("/", "-").replace(" ", "")
         path = local_dir(run) / f"{name}.xlsx"
         wb.save(path)
