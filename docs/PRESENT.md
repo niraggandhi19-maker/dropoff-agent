@@ -97,3 +97,19 @@ flowchart LR
 ```
 
 **No approval needed. It never logs in. It never pays.**
+
+---
+
+## 6. Technical details
+
+| Part | What it uses |
+|---|---|
+| **Brain** | Claude Code with 7 agents |
+| **Browser** | Playwright, iPhone-sized screen (390 x 844), Indian locale |
+| **Numbers** | Python scripts: price per unit, clicks, load time, impact |
+| **Memory** | SQLite database: findings, repeats, shoppers, rivals, lessons |
+| **Run files** | Screenshots and an action log, saved per run on the computer |
+| **Reports** | Google Sheets per team, screenshots in Google Drive, or Excel files |
+| **Alerts** | Slack |
+| **Privacy** | Personal details removed from reviews before saving |
+| **Tests** | 21 automated tests |
