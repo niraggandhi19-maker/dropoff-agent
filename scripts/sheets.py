@@ -33,7 +33,7 @@ FINDINGS_COLS = ["Issue ID", "Platform", "Persona", "Drop-off step", "Headline",
                  "Owner team", "Impact", "Scope", "Evidence label", "Review summary (1 line)", "Rival example", "Suggested fix",
                  "Screenshots", "First seen", "Status", "Team feedback"]
 REPEATS_COLS = ["Issue ID", "Headline", "Platform", "Team", "Impact", "First seen", "Last seen", "Times seen",
-                "Status", "Team feedback"]
+                "Status", "Team feedback", "Screenshots"]
 FEEDBACK_HINT = "Write: Fixed / Not a problem: why / Won't fix: why"
 RED = {"red": 0.96, "green": 0.80, "blue": 0.80}
 IMPACT_ORDER = {"High": 0, "Medium": 1, "Low": 2}
@@ -78,7 +78,7 @@ def findings_rows(team):
 
 def repeats_rows(team):
     return [[r["issue_id"], r["headline"] or r["problem"], r["platform"], r["team"], r["impact"], r["first_seen"], r["last_seen"],
-             r["times_seen"], r["status"], r["feedback"]]
+             r["times_seen"], r["status"], r["feedback"], r["screenshot_link"] or ""]
             for r in sorted(_issues(team), key=lambda r: -r["times_seen"]) if r["times_seen"] > 1]
 
 
@@ -121,6 +121,16 @@ def sync_local(run: str) -> dict:
         for row in repeats_rows(t):
             rp.append(row)
         from openpyxl.comments import Comment
+        col = FINDINGS_COLS.index("Screenshots")
+        for row in list(ws.iter_rows(min_row=2)):
+            url = str(row[col].value or "")
+            if url.startswith("http"):
+                row[col].value, row[col].hyperlink, row[col].style = "Open screenshots", url, "Hyperlink"
+        rcol = REPEATS_COLS.index("Screenshots")
+        for row in list(rp.iter_rows(min_row=2)):
+            url = str(row[rcol].value or "")
+            if url.startswith("http"):
+                row[rcol].value, row[rcol].hyperlink, row[rcol].style = "Open screenshots", url, "Hyperlink"
         for sheet in (ws, rp):
             for c in sheet[1]:
                 c.font = Font(bold=True)
