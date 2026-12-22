@@ -19,26 +19,44 @@ flowchart LR
 
 ---
 
-## 2. What the agent does
+## 2. The whole flow
 
 ```mermaid
-flowchart LR
-    A[1. One product link] --> B[2. Becomes a shopper] --> C[3. Shops you and 3 rivals] --> D[4. Finds the problem] --> E[5. Tells the right team]
+flowchart TD
+    L([You paste one product link]) --> F
+    subgraph S[Setup: only once]
+      F[fingerprint<br/>reads the product page] --> P[persona-builder<br/>reads reviews and builds a shopper]
+      P --> R[rival-finder<br/>picks 3 rivals]
+    end
+    R --> RR
+    subgraph E[Every run: by hand or on a schedule]
+      RR[review-reader<br/>reads new reviews] --> SH[shopper<br/>shops you and 3 rivals on a phone]
+      SH --> D[diagnoser<br/>what went wrong, who fixes it, how]
+      D --> C[Code<br/>impact score and price check]
+      C --> RP[reporter<br/>sheets, screenshots, Slack]
+    end
+    RP --> T([Each team gets its message])
+    T --> FB([Team replies in the sheet])
+    FB -.learns.-> RR
 ```
 
-**Anyone can run it: trigger it by hand, or put it on a schedule.**
+**It never logs in. It never pays.**
 
 ---
 
-## 3. How it is built
+## 3. The 7 agents
 
-```mermaid
-flowchart LR
-    B[Mobile browser] --> A[Claude Code<br/>7 helpers] --> O[Slack and<br/>Google Sheets]
-    A <--> M[(Memory)]
-```
+| Agent | Its one job | When |
+|---|---|---|
+| **fingerprint** | Reads your link: brand, size, price, features | Once |
+| **persona-builder** | Reads the last 3 months of reviews and builds a shopper | Once |
+| **rival-finder** | Picks the 3 closest rivals | Once |
+| **review-reader** | Reads only the new reviews | Every run |
+| **shopper** | Shops like a customer and takes screenshots | Every run |
+| **diagnoser** | Finds the reason, the owner team and the fix | Every run |
+| **reporter** | Sends Slack messages and fills the Google Sheets | Every run |
 
-**AI does the judgement. Code does the numbers.**
+**Claude Code runs the agents. Code does the numbers. A memory keeps every run.**
 
 ---
 
