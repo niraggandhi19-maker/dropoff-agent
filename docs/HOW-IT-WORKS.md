@@ -3,6 +3,8 @@
 > **Find out why customers leave before buying — and which team should fix it.**
 > One product link in. A ranked, evidence-backed fix list out, routed to the right team.
 
+<sub>Real results shown here were observed on 21 December 2026 and may since have changed. Not affiliated with any brand named.</sub>
+
 ![Live run on sony.co.in](img/video-live-sony.png)
 
 ---
@@ -88,7 +90,7 @@ flowchart TB
 **Why this split matters:** the AI does what needs judgement (who is the shopper, what went wrong, what's the fix).
 **Code** does everything that must be exact — price per unit, click counts, load times, the impact level, personal-data removal. Nothing that can be calculated is guessed.
 
-| Building block (from the hackathon deck) | In this agent |
+| Agent building block | In this agent |
 |---|---|
 | **Trigger** | `/run` by hand, or a schedule (cron → `run_pipeline.py`) |
 | **Brain** | Claude Code + 7 single-job helper agents |
@@ -239,7 +241,7 @@ Plus: secrets live outside the project · each team sees only its own sheet · n
 | Run stats | |
 |---|---|
 | ⏱️ Time | ~38 min for 2 platforms × (our SKU + 3 rivals), unattended |
-| 🔁 Runs so far | 3 full + 1 demo; repeats tracked with counters |
+| 🔁 Runs so far | 2 full + 1 demo; repeats tracked with counters |
 | 💰 Cost | ~$12.70 per 2-platform run at API prices (85% is shopping) |
 | ✅ Tests | 20 automated tests on the deterministic code |
 

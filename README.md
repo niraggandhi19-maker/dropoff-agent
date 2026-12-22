@@ -1,22 +1,86 @@
-# Drop-off Agent
+<div align="center">
 
-A Claude Code agent that finds **why mobile shoppers in India drop off before buying one product (SKU)**,
-and tells **the team that owns each problem** what to fix, with screenshots, a rival example and an
-impact level (High / Medium / Low, never ₹ estimates).
+# 🛒 Drop-off Agent
 
-**Visual explainer (start here): [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md).** Full spec: [`docs/spec.md`](docs/spec.md). Rules the agent always follows: [`CLAUDE.md`](CLAUDE.md).
+### Find out why shoppers leave before buying, and which team should fix it.
+
+A [Claude Code](https://claude.com/claude-code) agent that mystery-shops your product and 3 rivals on a phone,
+then turns every drop-off into an evidence-backed fix, routed to the team that owns it.
+
+[![Tests](https://github.com/niraggandhi19-maker/dropoff-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/niraggandhi19-maker/dropoff-agent/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-C6F34E.svg)](LICENSE)
+![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-4FC3FF.svg)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
+[![Watch the demo](docs/media/demo.gif)](docs/media/demo.mp4)
+
+**[▶ Watch the full demo with sound (1:38)](docs/media/demo.mp4)** ·
+[How it works](docs/HOW-IT-WORKS.md) · [Quick start](#-quick-start) · [Setup guide](docs/SETUP.md)
+
+⭐ **If this is useful, please star the repo.**
+
+</div>
+
+---
+
+## The problem
+
+Shoppers get all the way to buying, then leave. Pricing thinks it's UX. UX thinks it's delivery.
+**Nobody sees it happen, and nobody knows whose job it is.**
+
+## What you get
+
+Give it **one product link**. It returns a ranked fix list where every line has:
+
+| | |
+|---|---|
+| 🔍 **The problem** | What stopped the shopper, at which step |
+| 📸 **Proof** | A screenshot, not a guess |
+| 🥊 **Rival example** | Who does it better, and how |
+| 🔧 **A fix** | Something specific a team can do |
+| 👥 **An owner** | One of 8 teams, via Slack and Google Sheets |
+| 📊 **Impact** | High / Medium / Low, calculated by code |
+
+## What it found in a real test
+
+Sony WH-1000XM4 on sony.co.in and Flipkart. **10 findings**, including:
+
+| Impact | Finding | Team |
+|---|---|---|
+| 🔴 Critical | "Buy Online" on sony.co.in led to a store that could not sell | Engineering |
+| Medium | The same headphones cost 30% more on Sony's site than on Flipkart | Pricing |
+| Medium | The Flipkart listing didn't show up for "noise cancelling headphones" | Content |
+| Medium | No Cost EMI ran 9 months; a rival offered 12 | Growth |
+
+<sub>Observed on 21 December 2026. Websites change, so these may since be fixed. This project is not affiliated with,
+or endorsed by, Sony, Flipkart, Sennheiser or any brand named here.</sub>
 
 ## How it works
-```
-/setup (once)  product URL + platforms + schedule + teams
-               → fingerprint → per platform: persona (from reviews) + 3 rivals → sheets
-/run           per platform: new reviews → persona shops our SKU + 3 rivals (mobile)
-               → stops at OTP/login or payment → findings → team → fix → impact
-               → master + team sheets (Findings, Repeats) → one Slack line per team
+
+```mermaid
+flowchart LR
+    A[🔗 Product link] --> B[🧑 Shopper persona<br/>from recent reviews]
+    B --> C[🥊 3 closest rivals]
+    C --> D[📱 Shops all 4<br/>on a phone]
+    D --> E[🔍 Diagnoses<br/>drop-offs]
+    E --> F[👤 You approve]
+    F --> G[📣 Teams get fixes]
+    G --> H[💾 Remembers + learns]
+    H --> D
 ```
 
-## Install
-Needs: Claude Code, Node 18+, Python 3.10+.
+- **AI does the judgement:** who the shopper is, what went wrong, how to fix it.
+- **Code does the maths:** price per unit, clicks, load time, impact level, personal-data removal.
+- **You stay in control:** no team message goes out until you approve it.
+- **It learns:** mark a finding "Not a problem" and it isn't flagged again. Mark it "Fixed" and it gets re-checked.
+
+## 🚀 Quick start
+
+You need **Claude Code** (with a paid plan), **Node 18+** and **Python 3.10+**.
+
+```bash
+git clone https://github.com/niraggandhi19-maker/dropoff-agent.git
+```
 ```bash
 cd dropoff-agent
 ```
@@ -26,94 +90,56 @@ pip install -r requirements.txt
 ```bash
 npx -y playwright install chromium
 ```
-Then open Claude Code **in this folder** (`claude`), accept the "trust this folder" prompt, approve the
-`playwright` MCP server when asked, and type `/setup`. (Trusting the folder once is also what lets
-scheduled runs use the project's permissions.)
+```bash
+claude
+```
 
-## Use
+Accept the "trust this folder" prompt and the `playwright` MCP server, then type:
+
+```text
+/setup
+```
+
+No Slack or Google needed to try it: results are saved as Excel files on your computer.
+To connect them, see the [setup guide](docs/SETUP.md).
+
 | Command | What it does |
 |---|---|
-| `/setup` | One-time questions, then builds fingerprint, personas, rivals, sheets, schedule |
-| `/run` | One full run now. A browser window opens; if a CAPTCHA appears you'll be asked to solve it |
-| `/approve` | Review the team messages a run drafted; approve or hold each (nothing reaches a team without this) |
-| `/feedback` | Tell the agent a finding is Fixed / Not a problem / Won't fix. It learns from this |
-| `python3 scripts/run_pipeline.py` | What the schedule runs: unattended, one stage after another (a CAPTCHA skips that platform) |
+| `/setup` | Asks once: product, platforms, schedule, teams |
+| `/run` | One full check |
+| `/approve` | Approve or hold each team message |
+| `/feedback` | Teach it: Fixed / Not a problem / Won't fix |
 
-Handy checks: `python3 scripts/db.py status`, `python3 scripts/schedule.py show`, `python3 -m pytest -q`.
+## 🛡️ Guardrails
 
-## Connect Slack and Google
+Never logs in · never enters an OTP · never pays · removes personal details before storing anything ·
+browses at human speed · leaves CAPTCHAs to a person · each team sees only its own sheet.
 
-### Option A: your Claude connectors (default, no keys)
-If Slack and Google Drive are connected to your Claude account, set in `config/setup.yaml`:
-```yaml
-delivery:
-  mode: claude_connectors
-  audience: owner_only      # test: everything comes to you; switch to "teams" to go live
-  owner_slack_user_id: U0XXXXXXX
-```
-The reporter uploads the sheets to a new Drive folder each run (they become Google Sheets with both tabs)
-and sends the Slack lines. With `owner_only` it's one DM to you; with `teams` each team's line goes to its
-channel and its sheet is shared with its emails as commenter. Messages post as you, not a bot.
-For scheduled runs, `delivery.connector_tools` must name the connector tools as they appear in Claude Code
-on your machine (check with `/mcp`).
+## ⚠️ Honest limits
 
-### Option B: keys (a Slack bot + your own Google sign-in; secrets stay outside the project)
-Set `delivery.mode: keys`, then:
-Without these the agent still works: it writes `.xlsx` sheets to `runs/<run_id>/sheets/` and prints the
-Slack lines instead of sending them.
+- Built and tested for **India, on mobile**, with one product (SKU) at a time.
+- Tested on **one product** on a brand site and Flipkart. Amazon, Nykaa and Blinkit have notes but are untested.
+- A run on 2 platforms takes **about 40 minutes** and cost **about $12.70 at API prices** in our test
+  (a Claude subscription uses plan limits instead).
+- Approval and feedback learning are covered by automated tests but haven't had a full live run yet.
+- Automated browsing may be restricted by a website's terms. Check them, and only check sites you're allowed to.
 
-Create `~/.config/dropoff-agent/secrets.yaml`:
-```yaml
-slack:
-  owner_webhook: https://hooks.slack.com/services/XXX/YYY/ZZZ      # your DM or a private channel
-  webhooks:                                                        # one per team, names as in setup.yaml
-    Engineering: https://hooks.slack.com/services/...
-    Growth / Marketing: https://hooks.slack.com/services/...
-google:
-  oauth_client_file: ~/.config/dropoff-agent/google_oauth_client.json
-  token_file: ~/.config/dropoff-agent/google_token.json
-```
+## 🗺️ Ideas for contributors
 
-**Slack:** create a Slack app → *Incoming Webhooks* → *Add New Webhook to Workspace* → pick the team's
-channel. Repeat per team channel, plus one for you (owner).
+- Cheaper runs (try a smaller model for the shopping step)
+- More countries, platforms and categories
+- Desktop journeys
+- A dashboard for trends across runs
 
-**Google (personal login, recommended):** in Google Cloud Console create a project, enable the
-*Google Sheets API* and *Google Drive API*, create an *OAuth client ID* of type *Desktop app*, and save
-the JSON as `~/.config/dropoff-agent/google_oauth_client.json`. The first `sheets.py init` opens a browser
-to sign in once. You own all the files; each team's folder is shared with that team's emails as
-*commenter*. The agent can only touch files it created (`drive.file` scope).
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-(A service account also works: set `service_account_file:` instead. Service accounts have no Drive storage
-of their own on most accounts, so use a shared drive if file creation fails.)
+## License
 
-## What's where
-```
-CLAUDE.md                 rules (hard rules, evidence, reasons → teams)
-.claude/commands/         /setup, /run
-.claude/agents/           fingerprint, persona-builder, rival-finder, review-reader, shopper, diagnoser, reporter
-scripts/                  deterministic helpers, no LLM calls
-  db.py                   memory: setup state, personas, rivals, reviews, issues, repeats
-  redact.py               removes phone numbers, emails, UPI IDs, order IDs, card/PAN numbers
-  impact.py               High / Medium / Low from reach, severity, stage, rival gap; strict critical list
-  units.py                price per unit (ml, g, count, packs)
-  steplog.py              append-only shopping log + code-calculated metrics
-  sheets.py               Google Sheets + Drive (or local .xlsx)
-  slack.py                one summary line per team (new findings only)
-  schedule.py             installs the cron line for scheduled runs
-config/                   reasons → teams, platform notes, browser profiles, setup.yaml (yours)
-data/                     memory.db
-runs/<run_id>/            screenshots, action_log.jsonl, findings, local sheets
-```
+Code: [MIT](LICENSE). The licence does **not** cover the demo video's music ("In It" by Kadant, via Epidemic Sound),
+or website screenshots and brand names, which belong to their owners.
 
-## Guardrails
-Never logs in, enters an OTP, pays or submits forms · test persona data only (pin code, search terms,
-visible coupon codes) · human pace, one product at a time · CAPTCHAs go to the owner or the platform is
-skipped · personal details removed before storage · no paid LLM APIs · secrets outside the project ·
-each team sees only its own sheet.
+<div align="center">
 
-## Known limits
-- Amazon shows only a few reviews without login, so its persona is built from fewer reviews (stated in
-  the persona's `basis`). Blinkit has few written reviews.
-- Sites change their layouts; the shopper follows what it sees and notes differences.
-- Check each platform's terms on automated browsing. Keep runs small.
-- Scheduled runs need the computer on and Claude Code signed in.
+Made by [@niraggandhi19-maker](https://github.com/niraggandhi19-maker) with Claude Code.
+
+</div>
